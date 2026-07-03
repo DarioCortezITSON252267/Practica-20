@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tablero de Jira</title>
+</head>
+<style>
+        /* Estilos tipo Jira: Fondo gris claro, tarjetas blancas con sombra suave */
+        body { background-color: #f4f5f7; font-family: Roboto, sans-serif; }
+        
+        .jira-card {
+            background: #fff;
+            width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 3px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-top: 4px solid #0052cc; /* Color corporativo tipo Jira */
+        }
+
+        .input-group { display: flex; gap: 10px; margin-bottom: 20px; }
+        
+        input[type="text"] {
+            flex: 1;
+            padding: 8px;
+            border: 2px solid #dfe1e6;
+            border-radius: 3px;
+        }
+
+        input[type="text"]:focus { border-color: #4c9aff; outline: none; }
+
+        .task-list { list-style: none; padding: 0; }
+        
+        .task-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #ebecf0;
+            background: #fff;
+        }
+
+        .task-item:hover { background-color: #f4f5f7; }
+
+        .actions { display: flex; gap: 5px; }
+        
+        button {
+            padding: 5px 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 3px;
+            background: #e9e9e9;
+        }
+
+        .btn-add { background: #0052cc; color: white; }
+        .btn-edit { color: #5e6c84; }
+        .btn-delete { color: #de350b; }
+        
+        .completed span { text-decoration: line-through; color: #5e6c84; }
+    </style>
+<body>
+    <div class="jira-card">
+        <h3>Backlog de Desarrolladores</h3>
+        <div class="input-group">
+            <input type="text" id="taskInput" class="inp" placeholder="Agregar nueva tarea...">
+            <button id="addBtn" class="btn-add" >Crear</button>
+        </div>
+        <ul id="taskList" class="tasklist">
+        </ul>
+    </div>
+    <script>
+        let tasks = [];
+        const input = document.getElementById('taskInput');
+        const addBtn = document.querySelector(".btn-add");
+        const list = document.getElementById('taskList');
+
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') addTask();
+            addBtn.addEventListener('click', addTask);
+        })
+        function addTask(){
+            if (input.value.trim() === '') return;
+            const newTask = {
+                id: Date.now(),
+                text: input.value,
+                completed: false
+            }
+                tasks.push(newTask);
+                input.value = '';
+                render();
+        }
+        function render(){
+            list.innerHTML = '';
+            tasks.forEach(t =>{
+                const li = document.createElement('li');
+                li.className = `task-item ${t.completed ? 'completed' : ''}`;
+                li.dataset.id = t.id;
+                const span = document.createElement('span');
+                span.textContent = t.text;
+                li.appendChild(span);
+                list.appendChild(li);
+            })
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

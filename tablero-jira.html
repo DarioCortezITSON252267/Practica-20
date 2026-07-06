@@ -69,40 +69,7 @@
         <ul id="taskList" class="tasklist">
         </ul>
     </div>
-    <script>
-        let tasks = [];
-        const input = document.getElementById('taskInput');
-        const addBtn = document.querySelector(".btn-add");
-        const list = document.getElementById('taskList');
-
-        input.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') addTask();
-            addBtn.addEventListener('click', addTask);
-        })
-        function addTask(){
-            if (input.value.trim() === '') return;
-            const newTask = {
-                id: Date.now(),
-                text: input.value,
-                completed: false
-            }
-                tasks.push(newTask);
-                input.value = '';
-                render();
-        }
-        function render(){
-            list.innerHTML = '';
-            tasks.forEach(t =>{
-                const li = document.createElement('li');
-                li.className = `task-item ${t.completed ? 'completed' : ''}`;
-                li.dataset.id = t.id;
-                const span = document.createElement('span');
-                span.textContent = t.text;
-                li.appendChild(span);
-                list.appendChild(li);
-            })
-        }
-    </script>
+    <!-- <script type="module" src="./js/app.js"></script> -->
 </body>
 </html>
 
